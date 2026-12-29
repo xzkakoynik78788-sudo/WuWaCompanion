@@ -26,6 +26,7 @@ class OverlayService : Service() {
     private var overlayView: View? = null
     private var layoutParams: WindowManager.LayoutParams? = null
     private var isClickThrough = false
+    private var currentOverlayText: String = "WuWa Оверлей • Цель не задана"
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -42,8 +43,11 @@ class OverlayService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_SET_TEXT -> {
-                val text = intent.getStringExtra(EXTRA_TEXT) ?: return START_STICKY
-                overlayView?.findViewById<TextView>(ID_TEXT)?.text = text
+                val text = intent.getStringExtra(EXTRA_TEXT)
+                if (!text.isNullOrBlank()) {
+                    currentOverlayText = text
+                    overlayView?.findViewById<TextView>(ID_TEXT)?.text = text
+                }
             }
             ACTION_TOGGLE_CLICK_THROUGH -> {
                 setClickThrough(!isClickThrough)
@@ -84,7 +88,7 @@ class OverlayService : Service() {
 
         val infoText = TextView(this).apply {
             id = ID_TEXT
-            text = "WuWa Оверлей • Цель: 20 000 астритов"
+            text = currentOverlayText
             setTextColor(Color.WHITE)
             textSize = 13f
         }
@@ -137,6 +141,7 @@ class OverlayService : Service() {
         }
 
         overlayView = container
+        infoText.text = currentOverlayText
         wm.addView(container, params)
     }
 
