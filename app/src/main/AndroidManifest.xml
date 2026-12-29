@@ -7,7 +7,8 @@
 
     <application
         android:allowBackup="true"
-        android:label="WuWa Компаньон"
+        android:label="WuWa Компаньон" android:icon="@android:drawable/sym_def_app_icon"
+        
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
