@@ -1,0 +1,50 @@
+{
+  "pack_version": "1.0.0",
+  "game": "Wuthering Waves",
+  "regions": [
+    {
+      "id": "huanglong_central",
+      "name": "Центральный Хуанлун",
+      "is_starter_friendly": true,
+      "points": [
+        {
+          "id": "hl_chest_01",
+          "title": "Сундук у маяка",
+          "category": "chest",
+          "astrite_reward": 20,
+          "x": 0.34,
+          "y": 0.52,
+          "requires_story": false,
+          "notes": "Доступен с первых минут"
+        },
+        {
+          "id": "hl_view_01",
+          "title": "Точка обзора",
+          "category": "viewpoint",
+          "astrite_reward": 5,
+          "x": 0.48,
+          "y": 0.41,
+          "requires_story": false,
+          "notes": "Рядом с телепортом"
+        }
+      ]
+    },
+    {
+      "id": "rinascita_port",
+      "name": "Порт Ринашиты",
+      "is_starter_friendly": false,
+      "points": [
+        {
+          "id": "rn_puzzle_01",
+          "title": "Испытание на набережной",
+          "category": "challenge",
+          "astrite_reward": 40,
+          "x": 0.71,
+          "y": 0.63,
+          "requires_story": true,
+          "notes": "Открывается после пролога региона"
+        }
+      ]
+    }
+  ]
+}
